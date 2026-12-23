@@ -4,320 +4,379 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Learn about SOTE's mission, vision, and history. Soldiers of the Environment has been protecting Ghana's natural heritage since 2005.">
+    <meta name="description" content="Learn about SOTE's leadership, mission, vision, and history. Soldiers of the Environment has been protecting Ghana's natural heritage since 2005.">
     <title>About Us | SOTE Ghana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-    <style>
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            /* Space between logo image and text */
-        }
-        
-        .nav-logo-img {
-            height: 50px;
-            /* or 60px for more presence */
-            width: auto;
-            border-radius: 8px;
-            /* ← remove this or set to 8px-12px for soft corners */
-            object-fit: contain;
-            /* better than cover for logos */
-            /* Optional: add subtle shadow or border if the image needs it */
-            /* filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); */
-        }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231B4D3E'/%3E%3Cpath d='M32 14c-9 6-14 15-14 23 0 6 4 11 10 13 0-7 2-14 6-20 1 6 1 13-1 20 8-2 13-8 13-16 0-8-5-15-14-20z' fill='%23E8A849'/%3E%3C/svg%3E">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar scrolled">
-        <div class="container">
-            <a href="index.html" class="nav-logo">
-                <img src="images/logo.jpeg" alt="SOTE Ghana Logo" class="nav-logo-img">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-                <span>
-                    SOTE
-                    <span class="logo-sub">Soldiers of the Environment</span>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar navbar--solid scrolled" aria-label="Primary navigation">
+            <div class="container">
+                <a href="index.html" class="nav-logo">
+                    <img src="images/logo.jpeg" alt="SOTE Ghana Crest" class="nav-logo-img" width="40" height="40">
+                    <span class="nav-logo-text">
+                        <span class="nav-logo-name">SOTE</span>
+                        <span class="logo-sub">Soldiers of the Environment</span>
+                    </span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link active" aria-current="page">About Us</a></li>
+                    <li><a href="what-we-do.html" class="nav-link">What We Do</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="events.html" class="nav-link">Events</a></li>
+                    <li><a href="news.html" class="nav-link">News</a></li>
+                    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+                </ul>
+                <button type="button" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    <i data-lucide="menu" aria-hidden="true"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-backdrop" aria-hidden="true"></div>
+    <aside class="nav-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+        <div class="nav-drawer-header">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.jpeg" alt="SOTE Ghana Crest" class="nav-logo-img" width="38" height="38">
+                <span class="nav-logo-text">
+                    <span class="nav-logo-name">SOTE</span>
+                    <span class="logo-sub">Ghana</span>
                 </span>
             </a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="about.html" class="nav-link active">About Us</a></li>
-                <li><a href="what-we-do.html" class="nav-link">What We Do</a></li>
-                <li><a href="projects.html" class="nav-link">Projects</a></li>
-                <li><a href="events.html" class="nav-link">Events</a></li>
-                <li><a href="news.html" class="nav-link">News</a></li>
-                <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
+            <button type="button" class="nav-drawer-close" aria-label="Close navigation menu">
+                <i data-lucide="x" aria-hidden="true"></i>
             </button>
         </div>
-    </nav>
-
-    <!-- Page Hero -->
-    <section class="page-hero">
-        <div class="container">
-            <h1>About SOTE</h1>
-            <p>Discover our story, mission, and the values that drive our work in environmental conservation across Ghana.
-            </p>
-            <div class="breadcrumb">
-                <a href="index.html">Home</a> / <span>About Us</span>
+        <nav class="nav-drawer-links" aria-label="Drawer links">
+            <a href="index.html" class="nav-drawer-link">Home <i data-lucide="chevron-right" aria-hidden="true"></i></a>
+            <a href="about.html" class="nav-drawer-link active">About Us <i data-lucide="chevron-right" aria-hidden="true"></i></a>
+            <a href="what-we-do.html" class="nav-drawer-link">What We Do <i data-lucide="chevron-right" aria-hidden="true"></i></a>
+            <a href="projects.html" class="nav-drawer-link">Projects <i data-lucide="chevron-right" aria-hidden="true"></i></a>
+            <a href="events.html" class="nav-drawer-link">Events <i data-lucide="chevron-right" aria-hidden="true"></i></a>
+            <a href="news.html" class="nav-drawer-link">News <i data-lucide="chevron-right" aria-hidden="true"></i></a>
+        </nav>
+        <div class="nav-drawer-footer">
+            <a href="contact.html" class="btn btn-accent btn-full">Contact Us <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <div class="nav-drawer-meta">
+                <a href="mailto:info@soteghana.org"><i data-lucide="mail" aria-hidden="true"></i> info@soteghana.org</a>
+                <a href="tel:+233244540124"><i data-lucide="phone" aria-hidden="true"></i> +233 24 454 0124</a>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link" data-platform="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a>
+                <a href="#" class="social-link" data-platform="twitter" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                <a href="#" class="social-link" data-platform="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+                <a href="#" class="social-link" data-platform="linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
             </div>
         </div>
-    </section>
+    </aside>
 
-
-    <!-- Leadership / Bio Section -->
-    <section class="section section-cream">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">Our Leadership</span>
-                <h2 class="section-title">The Visionaries Behind SOTE</h2>
-                <p class="section-text">
-                    Two dedicated leaders with decades of combined experience in natural resource management, project coordination, and community empowerment - united by a shared commitment to Ghana's environmental future.
-                </p>
-            </div>
-
-            <!-- Raymond Agbontor -->
-            <div class="about-grid" style="margin-bottom: 5rem; align-items: center;">
-                <div class="about-image reveal-left">
-                    <img src="images/Ray profile pix.png" alt="Mr. Raymond Agbontor - Co-Founder & Forestry Expert">
-                    <div class="about-image-accent"></div>
-                </div>
-                <div class="about-content reveal-right">
-                    <span class="section-label" style="background: var(--accent); color: white; padding: 0.4rem 1rem; border-radius: 4px; font-size: 0.9rem;">Co-Founder
-                        & Forestry Specialist</span>
-                    <h2 style="margin: 1.2rem 0 0.5rem;">Mr. Raymond Agbontor</h2>
-                    <p class="about-text" style="font-weight: 600; color: var(--primary); margin-bottom: 1.2rem;">
-                        BSc Natural Resource Management, MBA Banking & Finance
-                    </p>
-                    <p class="about-text">
-                        With over 20 years in sustainable forest management and environmental governance, Raymond brings deep practical expertise to SOTE. As a District Manager with the Forest Services Division, he has led afforestation initiatives, plantation programs, and
-                        compliance operations across Ghana.
-                    </p>
-                    <p class="about-text">
-                        His career highlights include key roles in national afforestation efforts and community-based conservation. Passionate about responsible resource use, Raymond ensures SOTE's tree-planting and restoration work creates lasting ecological and social impact.
-                    </p>
+    <main id="main-content">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero-inner">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="index.html">Home</a>
+                        <i data-lucide="chevron-right" aria-hidden="true"></i>
+                        <span aria-current="page">About Us</span>
+                    </nav>
+                    <h1>About SOTE</h1>
+                    <p>Discover our story, leadership, and the values that drive our work in environmental conservation across Ghana.</p>
                 </div>
             </div>
+        </section>
 
-            <!-- Kow Essiriw Mensah -->
-            <div class="about-grid" style="align-items: center;">
-                <div class="about-content reveal-left" style="order: 2;">
-                    <span class="section-label" style="background: var(--accent); color: white; padding: 0.4rem 1rem; border-radius: 4px; font-size: 0.9rem;">Co-Founder
-                        & Project Management Expert</span>
-                    <h2 style="margin: 1.2rem 0 0.5rem;">Mr. Kow Essiriw Mensah, CPMC</h2>
-                    <p class="about-text" style="font-weight: 600; color: var(--primary); margin-bottom: 1.2rem;">
-                        Chartered Project Management Consultant (CPMC), BSc Natural Resource Management
-                    </p>
-                    <p class="about-text">
-                        Kow is a results-oriented leader with 15+ years managing complex environmental and development projects across Ghana. As a Chartered Project Management Consultant, he has coordinated multi-million-euro initiatives with government, international partners,
-                        and local communities.
-                    </p>
-                    <p class="about-text">
-                        His strength lies in turning policy into actionable, community-centered programs. At SOTE, Kow drives strategic planning, partnership building, and scalable solutions that ensure long-term sustainability in conservation, agriculture, and health education.
-                    </p>
-                </div>
-                <div class="about-image reveal-right" style="order: 1;">
-                    <img src="images/Mr. Kow Essiriw Mensah.jpeg" alt="Mr. Kow Essiriw Mensah - Co-Founder & Project Leader">
-                    <div class="about-image-accent"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Our Story Section -->
-    <section class="section">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image reveal-left">
-                    <img src="images/about-team.png" alt="SOTE volunteers working together">
-                    <div class="about-image-accent"></div>
-                </div>
-                <div class="about-content reveal-right">
-                    <span class="section-label">Our Story</span>
-                    <h2>Fighting for Ghana's Environment Since 2005</h2>
-                    <p class="about-text">
-                        Soldiers of the Environment (SOTE) was founded in 2005 by a group of passionate environmentalists who witnessed the rapid degradation of Ghana's natural resources. What started as a small community initiative has grown into a recognized NGO making a significant
-                        impact across multiple regions of Ghana.
-                    </p>
-                    <p class="about-text">
-                        Our name reflects our commitment - we are soldiers in the fight to protect our environment. Every day, our dedicated team members work alongside local communities to plant trees, educate youth, promote sustainable farming, and deliver vital health programs.
-                    </p>
-                    <p class="about-text">
-                        Over the years, we have planted over 15,000 trees, reached 50+ communities, and trained thousands of farmers in sustainable practices. But our work is far from over - we continue to expand our reach and deepen our impact.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mission & Vision -->
-    <section class="section section-cream">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">Our Purpose</span>
-                <h2 class="section-title">Mission & Vision</h2>
-            </div>
-            <div class="mv-grid">
-                <div class="mv-card reveal">
-                    <h3>🎯 Our Mission</h3>
-                    <p>
-                        To protect and restore Ghana's natural environment through community-driven conservation efforts, sustainable agriculture promotion, and comprehensive health education programs that empower local communities to become stewards of their environment.
-                    </p>
-                </div>
-                <div class="mv-card reveal">
-                    <h3>🔭 Our Vision</h3>
-                    <p>
-                        A Ghana where thriving ecosystems and healthy communities coexist in harmony - where forests are expanding, farms are sustainable, and every citizen has access to vital health knowledge and a clean, green environment.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Core Objectives -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">What Drives Us</span>
-                <h2 class="section-title">Our Core Objectives</h2>
-                <p class="section-text">
-                    Everything we do is guided by these fundamental objectives that shape our programs and partnerships.
-                </p>
-            </div>
-            <div class="thematic-grid">
-                <div class="thematic-card reveal">
-                    <div class="thematic-icon">🌱</div>
-                    <h3 class="thematic-title">Restore & Protect</h3>
-                    <p class="thematic-text">
-                        Actively restore degraded lands through tree planting campaigns and protect existing forests and water bodies from further destruction.
-                    </p>
-                </div>
-                <div class="thematic-card reveal">
-                    <div class="thematic-icon">📚</div>
-                    <h3 class="thematic-title">Educate & Empower</h3>
-                    <p class="thematic-text">
-                        Provide environmental and health education to communities, schools, and farmers to build a generation of informed environmental stewards.
-                    </p>
-                </div>
-                <div class="thematic-card reveal">
-                    <div class="thematic-icon">🤝</div>
-                    <h3 class="thematic-title">Partner & Collaborate</h3>
-                    <p class="thematic-text">
-                        Work alongside government agencies, international organizations, and local communities to maximize our collective impact.
-                    </p>
-                </div>
-                <div class="thematic-card reveal">
-                    <div class="thematic-icon">🌍</div>
-                    <h3 class="thematic-title">Advocate & Influence</h3>
-                    <p class="thematic-text">
-                        Advocate for environmentally-friendly policies and practices at local, regional, and national levels in Ghana.
-                    </p>
-                </div>
-                <div class="thematic-card reveal">
-                    <div class="thematic-icon">💚</div>
-                    <h3 class="thematic-title">Sustain & Scale</h3>
-                    <p class="thematic-text">
-                        Develop sustainable programs that can be replicated across Ghana and continue to deliver impact for generations to come.
-                    </p>
-                </div>
-                <div class="thematic-card reveal">
-                    <div class="thematic-icon">👥</div>
-                    <h3 class="thematic-title">Include & Engage</h3>
-                    <p class="thematic-text">
-                        Ensure that women, youth, and marginalized groups are central to our programs and decision-making processes.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Our Values -->
-    <section class="section section-dark">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">What We Believe</span>
-                <h2 class="section-title">Our Core Values</h2>
-            </div>
-            <div class="about-grid" style="gap: 3rem;">
-                <div class="reveal-left">
-                    <div class="mv-card" style="margin-bottom: 1.5rem; background: rgba(255,255,255,0.05); border-left-color: var(--accent);">
-                        <h3 style="color: var(--accent);">Integrity</h3>
-                        <p style="color: rgba(255,255,255,0.8);">We operate with transparency, honesty, and accountability in all our actions and communications.</p>
+        <!-- Leadership Section -->
+        <section class="section section-cream">
+            <div class="container">
+                <div class="section-header--split reveal">
+                    <div>
+                        <span class="section-label">Our Leadership</span>
+                        <h2 class="section-title">The Visionaries Behind SOTE</h2>
                     </div>
-                    <div class="mv-card" style="margin-bottom: 1.5rem; background: rgba(255,255,255,0.05); border-left-color: var(--accent);">
-                        <h3 style="color: var(--accent);">Community First</h3>
-                        <p style="color: rgba(255,255,255,0.8);">Local communities are at the heart of everything we do. We listen, learn, and work alongside them.</p>
-                    </div>
-                    <div class="mv-card" style="background: rgba(255,255,255,0.05); border-left-color: var(--accent);">
-                        <h3 style="color: var(--accent);">Sustainability</h3>
-                        <p style="color: rgba(255,255,255,0.8);">We design programs that create lasting change, not just short-term results.</p>
+                    <div class="section-header-aside">
+                        <p class="section-text">
+                            Two dedicated leaders with decades of combined experience in natural resource management, project coordination, and community empowerment &mdash; united by a shared commitment to Ghana's environmental future.
+                        </p>
                     </div>
                 </div>
-                <div class="reveal-right">
-                    <div class="mv-card" style="margin-bottom: 1.5rem; background: rgba(255,255,255,0.05); border-left-color: var(--accent);">
-                        <h3 style="color: var(--accent);">Passion</h3>
-                        <p style="color: rgba(255,255,255,0.8);">Our team is driven by a genuine love for Ghana's environment and its people.</p>
+
+                <!-- Raymond Agbontor -->
+                <div class="split-feature">
+                    <div class="split-media reveal-left">
+                        <div class="media-frame media-frame--portrait image-reveal">
+                            <img src="images/Ray profile pix.png" alt="Mr. Raymond Agbontor - Co-Founder and Forestry Specialist" loading="lazy">
+                        </div>
                     </div>
-                    <div class="mv-card" style="margin-bottom: 1.5rem; background: rgba(255,255,255,0.05); border-left-color: var(--accent);">
-                        <h3 style="color: var(--accent);">Innovation</h3>
-                        <p style="color: rgba(255,255,255,0.8);">We embrace new ideas and approaches to solve environmental and health challenges.</p>
+                    <div class="split-body reveal-right">
+                        <span class="role-tag">Co-Founder &amp; Forestry Specialist</span>
+                        <h2>Mr. Raymond Agbontor</h2>
+                        <p class="lead-credentials">BSc Natural Resource Management, MBA Banking &amp; Finance</p>
+                        <p class="about-text">
+                            With over 20 years in sustainable forest management and environmental governance, Raymond brings deep practical expertise to SOTE. As a District Manager with the Forest Services Division, he has led afforestation initiatives, plantation programs, and compliance operations across Ghana.
+                        </p>
+                        <p class="about-text">
+                            His career highlights include key roles in national afforestation efforts and community-based conservation. Passionate about responsible resource use, Raymond ensures SOTE's tree-planting and restoration work creates lasting ecological and social impact.
+                        </p>
                     </div>
-                    <div class="mv-card" style="background: rgba(255,255,255,0.05); border-left-color: var(--accent);">
-                        <h3 style="color: var(--accent);">Respect</h3>
-                        <p style="color: rgba(255,255,255,0.8);">We respect nature, local traditions, and the diverse perspectives of all stakeholders.</p>
+                </div>
+
+                <!-- Kow Essiriw Mensah -->
+                <div class="split-feature split-feature--reversed">
+                    <div class="split-media reveal-right">
+                        <div class="media-frame media-frame--portrait image-reveal">
+                            <img src="images/Mr. Kow Essiriw Mensah.jpeg" alt="Mr. Kow Essiriw Mensah - Co-Founder and Project Management Expert" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="split-body reveal-left">
+                        <span class="role-tag">Co-Founder &amp; Project Management Expert</span>
+                        <h2>Mr. Kow Essiriw Mensah, CPMC</h2>
+                        <p class="lead-credentials">Chartered Project Management Consultant (CPMC), BSc Natural Resource Management</p>
+                        <p class="about-text">
+                            Kow is a results-oriented leader with 15+ years managing complex environmental and development projects across Ghana. As a Chartered Project Management Consultant, he has coordinated multi-million-euro initiatives with government, international partners, and local communities.
+                        </p>
+                        <p class="about-text">
+                            His strength lies in turning policy into actionable, community-centered programs. At SOTE, Kow drives strategic planning, partnership building, and scalable solutions that ensure long-term sustainability in conservation, agriculture, and health education.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content reveal">
-                <h2>Ready to Make a Difference?</h2>
-                <p>Join us in our mission to protect Ghana's environment. Whether as a volunteer, partner, or donor - your support matters.</p>
-                <div class="cta-buttons">
-                    <a href="contact.html" class="btn btn-accent">Get Involved</a>
-                    <a href="projects.html" class="btn btn-outline">See Our Work</a>
+        <!-- Our Story -->
+        <section class="section section-white section-bordered">
+            <div class="container">
+                <div class="split-feature">
+                    <div class="split-media reveal-left">
+                        <div class="media-frame image-reveal">
+                            <img src="images/about-team.png" alt="SOTE volunteers collaborating on community greening projects" loading="lazy">
+                            <span class="media-caption-badge">
+                                <i data-lucide="calendar" aria-hidden="true"></i>
+                                Serving Ghana Since 2005
+                            </span>
+                        </div>
+                    </div>
+                    <div class="split-body reveal-right">
+                        <span class="section-label">Our Story</span>
+                        <h2>Fighting for Ghana's Environment Since 2005</h2>
+                        <p class="about-text">
+                            Soldiers of the Environment (SOTE) was founded in 2005 by a group of passionate environmentalists who witnessed the rapid degradation of Ghana's natural resources. What started as a small community initiative has grown into a recognized NGO making a significant impact across multiple regions of Ghana.
+                        </p>
+                        <p class="about-text">
+                            Our name reflects our commitment &mdash; we are soldiers in the fight to protect our environment. Every day, our dedicated team members work alongside local communities to plant trees, educate youth, promote sustainable farming, and deliver vital health programs.
+                        </p>
+                        <p class="about-text">
+                            Over the years, we have planted over 15,000 trees, reached 50+ communities, and trained thousands of farmers in sustainable practices. But our work is far from over &mdash; we continue to expand our reach and deepen our impact.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="section section-cream section-bordered">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-label">Our Purpose</span>
+                    <h2 class="section-title">Mission &amp; Vision</h2>
+                </div>
+                <div class="mv-grid">
+                    <div class="mv-card reveal">
+                        <div class="mv-card-header">
+                            <span class="icon-chip"><i data-lucide="compass" aria-hidden="true"></i></span>
+                            <h3>Our Mission</h3>
+                        </div>
+                        <p>
+                            To protect and restore Ghana's natural environment through community-driven conservation efforts, sustainable agriculture promotion, and comprehensive health education programs that empower local communities to become stewards of their environment.
+                        </p>
+                    </div>
+                    <div class="mv-card mv-card--accent reveal">
+                        <div class="mv-card-header">
+                            <span class="icon-chip"><i data-lucide="eye" aria-hidden="true"></i></span>
+                            <h3>Our Vision</h3>
+                        </div>
+                        <p>
+                            A Ghana where thriving ecosystems and healthy communities coexist in harmony &mdash; where forests are expanding, farms are sustainable, and every citizen has access to vital health knowledge and a clean, green environment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Objectives -->
+        <section class="section section-light section-bordered">
+            <div class="container">
+                <div class="section-header--split reveal">
+                    <div>
+                        <span class="section-label">What Drives Us</span>
+                        <h2 class="section-title">Our Core Objectives</h2>
+                    </div>
+                    <div class="section-header-aside">
+                        <p class="section-text">
+                            Everything we do is guided by these fundamental objectives that shape our programs and partnerships.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="objectives-grid">
+                    <div class="objective-item reveal">
+                        <div class="objective-top">
+                            <span class="objective-icon"><i data-lucide="sprout" aria-hidden="true"></i></span>
+                            <span class="objective-num">01</span>
+                        </div>
+                        <h3>Restore &amp; Protect</h3>
+                        <p>Actively restore degraded lands through tree planting campaigns and protect existing forests and water bodies from further destruction.</p>
+                    </div>
+                    <div class="objective-item reveal">
+                        <div class="objective-top">
+                            <span class="objective-icon"><i data-lucide="book-open" aria-hidden="true"></i></span>
+                            <span class="objective-num">02</span>
+                        </div>
+                        <h3>Educate &amp; Empower</h3>
+                        <p>Provide environmental and health education to communities, schools, and farmers to build a generation of informed environmental stewards.</p>
+                    </div>
+                    <div class="objective-item reveal">
+                        <div class="objective-top">
+                            <span class="objective-icon"><i data-lucide="handshake" aria-hidden="true"></i></span>
+                            <span class="objective-num">03</span>
+                        </div>
+                        <h3>Partner &amp; Collaborate</h3>
+                        <p>Work alongside government agencies, international organizations, and local communities to maximize our collective impact.</p>
+                    </div>
+                    <div class="objective-item reveal">
+                        <div class="objective-top">
+                            <span class="objective-icon"><i data-lucide="globe" aria-hidden="true"></i></span>
+                            <span class="objective-num">04</span>
+                        </div>
+                        <h3>Advocate &amp; Influence</h3>
+                        <p>Advocate for environmentally-friendly policies and practices at local, regional, and national levels in Ghana.</p>
+                    </div>
+                    <div class="objective-item reveal">
+                        <div class="objective-top">
+                            <span class="objective-icon"><i data-lucide="trending-up" aria-hidden="true"></i></span>
+                            <span class="objective-num">05</span>
+                        </div>
+                        <h3>Sustain &amp; Scale</h3>
+                        <p>Develop sustainable programs that can be replicated across Ghana and continue to deliver impact for generations to come.</p>
+                    </div>
+                    <div class="objective-item reveal">
+                        <div class="objective-top">
+                            <span class="objective-icon"><i data-lucide="users" aria-hidden="true"></i></span>
+                            <span class="objective-num">06</span>
+                        </div>
+                        <h3>Include &amp; Engage</h3>
+                        <p>Ensure that women, youth, and marginalized groups are central to our programs and decision-making processes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-label">What We Believe</span>
+                    <h2 class="section-title">Our Core Values</h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card reveal">
+                        <span class="value-num">01</span>
+                        <h3>Integrity</h3>
+                        <p>We operate with transparency, honesty, and accountability in all our actions and communications.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <span class="value-num">02</span>
+                        <h3>Community First</h3>
+                        <p>Local communities are at the heart of everything we do. We listen, learn, and work alongside them.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <span class="value-num">03</span>
+                        <h3>Sustainability</h3>
+                        <p>We design programs that create lasting change, not just short-term results.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <span class="value-num">04</span>
+                        <h3>Passion</h3>
+                        <p>Our team is driven by a genuine love for Ghana's environment and its people.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <span class="value-num">05</span>
+                        <h3>Innovation</h3>
+                        <p>We embrace new ideas and approaches to solve environmental and health challenges.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <span class="value-num">06</span>
+                        <h3>Respect</h3>
+                        <p>We respect nature, local traditions, and the diverse perspectives of all stakeholders.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Band -->
+        <section class="cta-band">
+            <div class="container">
+                <div class="cta-band-inner reveal">
+                    <div class="cta-band-copy">
+                        <span class="section-label">Partner With Us</span>
+                        <h2>Ready to Make a Difference?</h2>
+                        <p>Join us in our mission to protect Ghana's environment. Whether as a volunteer, partner, or donor &mdash; your support matters.</p>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="contact.html" class="btn btn-accent">
+                            Get Involved <i data-lucide="arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="projects.html" class="btn btn-outline">See Our Work</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <div class="nav-logo"><span>SOTE<span class="logo-sub">Soldiers of the Environment</span></span>
-                    </div>
+                    <a href="index.html" class="nav-logo">
+                        <img src="images/logo.jpeg" alt="SOTE Ghana Crest" class="nav-logo-img" width="44" height="44" loading="lazy">
+                        <span class="nav-logo-text">
+                            <span class="nav-logo-name">SOTE</span>
+                            <span class="logo-sub">Soldiers of the Environment</span>
+                        </span>
+                    </a>
                     <p>A Ghana-based NGO dedicated to environmental conservation, sustainable agriculture, and community health education since 2005.</p>
                     <div class="social-links">
-                        <a href="#" class="social-link" aria-label="Facebook">f</a>
-                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
-                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
-                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" data-platform="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a>
+                        <a href="#" class="social-link" data-platform="twitter" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="#" class="social-link" data-platform="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+                        <a href="#" class="social-link" data-platform="linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
                     </div>
                 </div>
-                <div class="footer-links-wrap">
+                <div>
                     <h4 class="footer-title">Quick Links</h4>
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="what-we-do.html">What We Do</a></li>
                         <li><a href="projects.html">Projects</a></li>
+                        <li><a href="events.html">Events</a></li>
                         <li><a href="news.html">News</a></li>
                     </ul>
                 </div>
-                <div class="footer-links-wrap">
+                <div>
                     <h4 class="footer-title">Focus Areas</h4>
                     <ul class="footer-links">
                         <li><a href="what-we-do.html#environment">Environment</a></li>
@@ -330,20 +389,23 @@
                 <div class="footer-newsletter">
                     <h4 class="footer-title">Stay Updated</h4>
                     <p>Subscribe to our newsletter for updates on our projects and impact.</p>
-                    <form class="newsletter-form">
-                        <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <form class="newsletter-form" novalidate>
+                        <label for="footer-email" class="sr-only">Email address</label>
+                        <input id="footer-email" type="email" class="newsletter-input" placeholder="Enter your email" required>
                         <button type="submit" class="newsletter-btn">Join</button>
                     </form>
+                    <p class="newsletter-feedback" role="status" aria-live="polite"></p>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2025 Soldiers of the Environment (SOTE). All rights reserved.</p>
-                <p>© Developed by Eben Technologies</p>
+                <p>Developed by Eben Technologies</p>
             </div>
         </div>
     </footer>
-    <script src="js/content-loader.js"></script>
-    <script src="js/main.js"></script>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/content-loader.js" defer></script>
 </body>
 
 </html>
