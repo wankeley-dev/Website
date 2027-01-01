@@ -158,6 +158,12 @@
             });
         }
 
+        if (config.footer && config.footer.copyright) {
+            document.querySelectorAll('.footer-bottom > p:first-child').forEach(paragraph => {
+                paragraph.textContent = `\u00a9 ${config.footer.copyright}`;
+            });
+        }
+
         return config;
     }
 
