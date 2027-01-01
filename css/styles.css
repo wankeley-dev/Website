@@ -3483,3 +3483,116 @@ svg.lucide {
         transform: none !important;
     }
 }
+
+/* ============================================
+   ANALYTICS CONSENT
+   ============================================ */
+
+.analytics-consent {
+    position: fixed;
+    z-index: 1400;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: max(1rem, env(safe-area-inset-left));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    background: var(--bg-dark);
+    color: var(--text-light);
+    box-shadow: var(--shadow-lg);
+}
+
+.analytics-consent[hidden],
+.analytics-settings[hidden] {
+    display: none;
+}
+
+.analytics-consent__copy {
+    max-width: 560px;
+}
+
+.analytics-consent__title {
+    margin-bottom: 0.2rem;
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+.analytics-consent__copy p:last-child {
+    color: var(--text-light-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.analytics-consent__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.6rem;
+}
+
+.analytics-consent__button,
+.analytics-settings {
+    min-height: 42px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-light);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.analytics-consent__button:hover,
+.analytics-settings:hover {
+    border-color: var(--accent);
+    color: var(--accent-light);
+}
+
+.analytics-consent__button--accept {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg-dark);
+}
+
+.analytics-consent__button--accept:hover {
+    background: var(--accent-light);
+    color: var(--bg-dark);
+}
+
+.analytics-settings {
+    position: fixed;
+    z-index: 1400;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    background: var(--bg-dark);
+    box-shadow: var(--shadow-sm);
+}
+
+.analytics-consent__button:focus-visible,
+.analytics-settings:focus-visible {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .analytics-consent {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.9rem;
+        padding: 1rem;
+    }
+
+    .analytics-consent__actions {
+        flex-wrap: wrap;
+    }
+
+    .analytics-consent__button {
+        flex: 1;
+    }
+}

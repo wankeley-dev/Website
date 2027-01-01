@@ -541,6 +541,131 @@
     }
 
     /* ------------------------------------------
+       Google Analytics Consent
+    ------------------------------------------ */
+    function initAnalyticsConsent() {
+        const measurementId = 'G-K087QC76QM';
+        const storageKey = 'sote_analytics_consent';
+        let consentChoice = null;
+        let analyticsLoaded = false;
+
+        const banner = document.createElement('section');
+        banner.className = 'analytics-consent';
+        banner.id = 'analytics-consent';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Analytics privacy choices');
+        banner.innerHTML = `
+            <div class="analytics-consent__copy">
+                <p class="analytics-consent__title">Your privacy choices</p>
+                <p>We use Google Analytics to understand how visitors use this website. Analytics loads only if you accept. You can change your choice anytime.</p>
+            </div>
+            <div class="analytics-consent__actions">
+                <button type="button" class="analytics-consent__button analytics-consent__button--accept" data-analytics-consent="accept">Accept analytics</button>
+                <button type="button" class="analytics-consent__button" data-analytics-consent="reject">Decline</button>
+            </div>
+        `;
+
+        const settingsButton = document.createElement('button');
+        settingsButton.type = 'button';
+        settingsButton.className = 'analytics-settings';
+        settingsButton.textContent = 'Privacy choices';
+        settingsButton.setAttribute('aria-controls', banner.id);
+        settingsButton.hidden = true;
+
+        document.body.append(banner, settingsButton);
+
+        const saveConsent = (choice) => {
+            try {
+                window.localStorage.setItem(storageKey, choice);
+            } catch (error) {
+                if (error.name !== 'SecurityError' && error.name !== 'QuotaExceededError') {
+                    throw error;
+                }
+                console.warn('Analytics consent could not be saved in this browser; the prompt may appear again.', error);
+            }
+        };
+
+        const loadAnalytics = () => {
+            if (analyticsLoaded) return;
+            analyticsLoaded = true;
+
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+                window.dataLayer.push(arguments);
+            };
+            window.gtag('consent', 'default', {
+                analytics_storage: 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied'
+            });
+            window.gtag('consent', 'update', { analytics_storage: 'granted' });
+            window.gtag('js', new Date());
+            window.gtag('config', measurementId);
+
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+            script.onerror = () => {
+                analyticsLoaded = false;
+                console.error('Google Analytics could not be loaded.');
+            };
+            document.head.appendChild(script);
+        };
+
+        const setConsent = (choice) => {
+            consentChoice = choice;
+            saveConsent(choice);
+            banner.hidden = true;
+            settingsButton.hidden = false;
+
+            if (choice === 'accepted') {
+                loadAnalytics();
+            } else if (analyticsLoaded && typeof window.gtag === 'function') {
+                window.gtag('consent', 'update', {
+                    analytics_storage: 'denied',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied'
+                });
+            }
+        };
+
+        banner.querySelector('[data-analytics-consent="accept"]').addEventListener('click', () => {
+            setConsent('accepted');
+        });
+        banner.querySelector('[data-analytics-consent="reject"]').addEventListener('click', () => {
+            setConsent('rejected');
+        });
+        settingsButton.addEventListener('click', () => {
+            banner.hidden = false;
+            settingsButton.hidden = true;
+            banner.querySelector('[data-analytics-consent="accept"]').focus();
+        });
+
+        try {
+            const savedChoice = window.localStorage.getItem(storageKey);
+            if (savedChoice === 'accepted' || savedChoice === 'rejected') {
+                consentChoice = savedChoice;
+            }
+        } catch (error) {
+            if (error.name !== 'SecurityError' && error.name !== 'QuotaExceededError') {
+                throw error;
+            }
+            console.warn('Analytics consent could not be read from this browser; the prompt will be shown.', error);
+        }
+
+        if (consentChoice === 'accepted') {
+            banner.hidden = true;
+            settingsButton.hidden = false;
+            loadAnalytics();
+        } else if (consentChoice === 'rejected') {
+            banner.hidden = true;
+            settingsButton.hidden = false;
+        }
+    }
+
+    /* ------------------------------------------
        Expose Global Helpers
     ------------------------------------------ */
     window.SOTEUI = {
@@ -568,6 +693,7 @@
         initCountUp();
         initContactForm();
         initNewsletterForms();
+        initAnalyticsConsent();
         refreshIcons();
     });
 
